@@ -1,0 +1,187 @@
+/* =====================================================================
+   Clean RTL A4 & Receipt Print Styles
+   ===================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  html, body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  #app-shell,
+  #modal-root,
+  #toast-container,
+  #launcher-guard,
+  #pin-lock-screen {
+    display: none !important;
+  }
+
+  #print-area {
+    display: block !important;
+    direction: rtl;
+    width: 100%;
+  }
+
+  .print-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #0f766e;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+
+  .print-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .print-logo {
+    width: 54px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  .print-title {
+    margin: 0;
+    font-size: 18pt;
+    color: #0f766e;
+  }
+
+  .print-subtitle {
+    font-size: 10pt;
+    color: #475569;
+  }
+
+  .print-doc-meta {
+    text-align: left;
+    font-size: 10pt;
+    color: #334155;
+  }
+
+  .print-doc-title {
+    font-size: 15pt;
+    font-weight: 700;
+    margin: 0 0 10px;
+    text-align: center;
+    background: #f1f5f9;
+    padding: 8px;
+    border-radius: 6px;
+  }
+
+  .print-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .print-kpi {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+
+  .print-kpi-label {
+    font-size: 9pt;
+    color: #475569;
+  }
+
+  .print-kpi-val {
+    font-size: 13pt;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+    font-size: 10pt;
+  }
+
+  .print-table th,
+  .print-table td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 8px;
+    text-align: right;
+  }
+
+  .print-table th {
+    background: #e6f4f2 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-weight: 700;
+  }
+
+  .print-table tfoot td {
+    font-weight: 700;
+    background: #f8fafc !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .receipt-box {
+    border: 2px solid #0f766e;
+    border-radius: 10px;
+    padding: 20px 24px;
+    max-width: 155mm;
+    margin: 0 auto;
+  }
+
+  .receipt-amount-box {
+    background: #e6f4f2 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    border: 1px solid #0f766e;
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14pt;
+    font-weight: 700;
+    margin: 14px 0;
+  }
+
+  .receipt-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dashed #cbd5e1;
+    font-size: 11pt;
+  }
+
+  .print-signatures {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 36px;
+    font-size: 10.5pt;
+  }
+
+  .print-sig-line {
+    width: 180px;
+    border-top: 1px solid #334155;
+    padding-top: 6px;
+    text-align: center;
+  }
+
+  .print-footer {
+    margin-top: 24px;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 8px;
+    text-align: center;
+    font-size: 9.5pt;
+    color: #64748b;
+  }
+}

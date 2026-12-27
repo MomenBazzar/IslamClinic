@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عيادة العلاج الطبيعي</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <!-- Launcher Guard (shown if opened directly without StartClinic.bat) -->
+  <div id="launcher-guard" class="overlay-screen hidden" role="alertdialog" aria-modal="true">
+    <div class="overlay-card">
+      <div class="overlay-icon warning" id="guard-icon"></div>
+      <h1>يرجى تشغيل البرنامج من الملف المخصص</h1>
+      <p>لحماية بيانات العيادة وحفظها تلقائياً على جهازك مباشرةً (وليس داخل المتصفح)، يرجى فتح البرنامج عن طريق الضغط المزدوج على ملف:</p>
+      <div class="code-pill">StartClinic.bat</div>
+      <p class="muted small">عند الفتح من <strong>StartClinic.bat</strong> سيتم قراءة وحفظ كل البيانات تلقائياً في المجلد <code>data/clinic-data.json</code> مع نسخ احتياطية يومية تلقائية.</p>
+      <button id="guard-retry-btn" class="btn btn-primary btn-lg">إعادة المحاولة الآن</button>
+    </div>
+  </div>
+
+  <!-- Optional Local PIN Lock Screen -->
+  <div id="pin-lock-screen" class="overlay-screen hidden" role="dialog" aria-modal="true">
+    <div class="overlay-card pin-card">
+      <div class="overlay-icon primary" id="lock-icon"></div>
+      <h1 id="lock-clinic-name">عيادة العلاج الطبيعي</h1>
+      <p class="muted">البرنامج مقفل لحماية خصوصية المرضى — أدخلي الرقم السري للمتابعة</p>
+      <form id="pin-unlock-form" autocomplete="off">
+        <input id="pin-unlock-input" type="password" inputmode="numeric" maxlength="8" class="form-control pin-input" placeholder="••••" autofocus>
+        <div id="pin-unlock-error" class="form-error hidden">الرقم السري غير صحيح، حاولي مرة أخرى.</div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">فتح العيادة</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="app-shell" class="app-shell">
+    <!-- Sidebar Backdrop (mobile) -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="القائمة الرئيسية">
+      <div class="sidebar-brand">
+        <div id="brand-logo" class="brand-logo"></div>
+        <div class="brand-text">
+          <div id="sidebar-clinic-name" class="brand-title">عيادة العلاج الطبيعي</div>
+          <div id="sidebar-therapist-name" class="brand-subtitle">إدارة العيادة والحسابات</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon" data-icon="dashboard"></span>
+          <span>لوحة التحكم</span>
+        </button>
+        <button class="nav-item" data-view="patients">
+          <span class="nav-icon" data-icon="patients"></span>
+          <span>المرضى</span>
+        </button>
+        <button class="nav-item" data-view="appointments">
+          <span class="nav-icon" data-icon="calendar"></span>
+          <span>المواعيد</span>
+        </button>
+        <button class="nav-item" data-view="sessions">
+          <span class="nav-icon" data-icon="activity"></span>
+          <span>الجلسات العلاجية</span>
+        </button>
+        <button class="nav-item" data-view="finance">
+          <span class="nav-icon" data-icon="wallet"></span>
+          <span>المالية والمصروفات</span>
+        </button>
+        <button class="nav-item" data-view="reports">
+          <span class="nav-icon" data-icon="chart"></span>
+          <span>التقارير</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon" data-icon="settings"></span>
+          <span>الإعدادات والنسخ</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="lock-now-btn" class="sidebar-action hidden" title="قفل الشاشة">
+          <span data-icon="lock"></span>
+          <span>قفل الشاشة</span>
+        </button>
+        <button id="save-exit-btn" class="sidebar-action danger" title="حفظ البيانات وإغلاق البرنامج">
+          <span data-icon="power"></span>
+          <span>حفظ وإغلاق العيادة</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="فتح القائمة">
+            <span data-icon="menu"></span>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">لوحة التحكم</h1>
+            <div id="page-date" class="page-subtitle"></div>
+          </div>
+        </div>
+
+        <div class="topbar-center">
+          <div class="global-search-wrap">
+            <span class="search-icon" data-icon="search"></span>
+            <input id="global-search" type="search" class="global-search" placeholder="ابحثي عن مريض بالاسم أو الهاتف أو رقم الملف..." autocomplete="off">
+            <div id="global-search-results" class="search-dropdown hidden"></div>
+          </div>
+        </div>
+
+        <div class="topbar-left">
+          <button id="save-status-pill" class="save-status saved" title="حالة الحفظ التلقائي على الجهاز">
+            <span class="status-dot"></span>
+            <span id="save-status-text">محفوظ على الجهاز</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Global notification banner (e.g., backup reminder / save error) -->
+      <div id="global-banner" class="global-banner hidden"></div>
+
+      <!-- Dynamic View Container -->
+      <main id="view-container" class="view-container"></main>
+    </div>
+  </div>
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div id="modal-dialog" class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <button id="modal-close-btn" class="icon-btn" aria-label="إغلاق" data-close-modal="true">
+          <span data-icon="close"></span>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Dedicated Print Area (visible only during window.print()) -->
+  <div id="print-area" class="print-area"></div>
+
+  <!-- Core Scripts (classic scripts for rock-solid offline loading) -->
+  <script src="js/storage.js"></script>
+  <script src="js/calculations.js"></script>
+  <script src="js/ui.js"></script>
+
+  <!-- Views -->
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/patients.js"></script>
+  <script src="js/views/appointments.js"></script>
+  <script src="js/views/sessions.js"></script>
+  <script src="js/views/finance.js"></script>
+  <script src="js/views/reports.js"></script>
+  <script src="js/views/settings.js"></script>
+
+  <!-- App Bootstrap -->
+  <script src="js/app.js"></script>
+</body>
+</html>
